@@ -1,0 +1,436 @@
+"use client";
+
+import {
+  FormEvent,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
+import { motion } from "motion/react";
+import QuranOnlyAnimation from "@/components/QuranOnlyAnimation";
+import RootsPatternsAnimation from "@/components/RootsPatternsAnimation";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const FEATURES = [
+  {
+    title: "Learn grammar by pattern",
+    body: "Saahibi trains you to recognize repeating Quranic word patterns - which is the real beauty of Quranic Arabic.",
+    src: "/demo/quranic-grammar.mp4",
+    reverse: false,
+  },
+  {
+    title: "Build Quranic vocabulary",
+    body: "Learn high-frequency words from the Quran, with meaning and audio, so vocabulary grows with understanding.",
+    src: "/demo/quranic-vocab.mp4",
+    reverse: true,
+  },
+  {
+    title: "Go deeper than translation",
+    body: "Every word can open to its root letters - so you see how the word carries depth.",
+    src: "/demo/deep-understanding.mp4",
+    reverse: false,
+  },
+] as const;
+
+function PhoneVideo({
+  src,
+  className = "",
+  autoPlayOnMount = false,
+}: {
+  src: string;
+  className?: string;
+  autoPlayOnMount?: boolean;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    if (autoPlayOnMount) {
+      void video.play().catch(() => {});
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!video) return;
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [autoPlayOnMount, src]);
+
+  return (
+    <div ref={containerRef} className={`mx-auto w-full max-w-[300px] md:max-w-[340px] ${className}`}>
+      <div className="rounded-[2.4rem] border-[6px] border-[#1a1a18] bg-[#1a1a18] p-[10px] shadow-[0_28px_60px_-24px_rgba(18,62,51,0.4)]">
+        <div className="overflow-hidden rounded-[1.85rem] bg-black">
+          <video
+            ref={videoRef}
+            src={src}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="aspect-[9/16] h-auto w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 24,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.65, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function WaitlistForm({
+  email,
+  setEmail,
+  isSubmitting,
+  error,
+  isSubmitSuccess,
+  onSubmit,
+  inputRef,
+  idPrefix,
+}: {
+  email: string;
+  setEmail: (value: string) => void;
+  isSubmitting: boolean;
+  error: string | null;
+  isSubmitSuccess: boolean;
+  onSubmit: (e: FormEvent) => void;
+  inputRef?: Ref<HTMLInputElement>;
+  idPrefix: string;
+}) {
+  if (isSubmitSuccess) {
+    return (
+      <div className="rounded-2xl border border-border bg-primary-soft/60 px-5 py-4">
+        <p className="text-sm font-medium text-primary md:text-base">
+          Thank you for joining the waitlist!
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <form
+        onSubmit={onSubmit}
+        className="flex flex-col gap-3 sm:flex-row sm:items-stretch"
+      >
+        <label htmlFor={`${idPrefix}-email`} className="sr-only">
+          Email
+        </label>
+        <input
+          ref={inputRef}
+          id={`${idPrefix}-email`}
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          className="min-w-0 flex-1 rounded-xl border border-border bg-white px-4 py-3 text-[15px] text-text-primary outline-none transition placeholder:text-text-muted focus:border-primary/40"
+        />
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
+        >
+          {isSubmitting ? "Submitting…" : "Get Early Access"}
+        </button>
+      </form>
+
+      {error && (
+        <p className="mt-3 text-sm text-[#b3392f]" role="alert">
+          {error}
+        </p>
+      )}
+
+      
+    </div>
+  );
+}
+
+function FeatureRow({
+  title,
+  body,
+  src,
+  reverse,
+}: {
+  title: string;
+  body: string;
+  src: string;
+  reverse: boolean;
+}) {
+  return (
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14 md:px-10">
+      <Reveal className={reverse ? "md:order-2" : undefined}>
+        <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl">
+          {title}
+        </h2>
+        <p className="mt-4 max-w-md text-base leading-relaxed text-text-secondary md:text-lg">
+          {body}
+        </p>
+      </Reveal>
+      <Reveal
+        className={reverse ? "md:order-1" : undefined}
+        delay={0.15}
+        y={32}
+      >
+        <PhoneVideo src={src} />
+      </Reveal>
+    </section>
+  );
+}
+
+export default function LandingPage() {
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitSuccess, setIsSubmitSuccess] = useState(false);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  const focusEmailForm = () => {
+    emailInputRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+    emailInputRef.current?.focus();
+  };
+
+  const handleSignup = async (e: FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Something went wrong");
+        return;
+      }
+
+      setIsSubmitSuccess(true);
+      setEmail("");
+    } catch {
+      setError("An unexpected error occurred");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const formProps = {
+    email,
+    setEmail,
+    isSubmitting,
+    error,
+    isSubmitSuccess,
+    onSubmit: handleSignup,
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-text-primary">
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--primary-soft)_0%,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_var(--accent-soft)_0%,_transparent_45%)]"
+      />
+
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-[4.5rem] md:px-10">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden
+              className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
+            />
+            <span className="font-serif text-2xl font-semibold tracking-tight text-primary md:text-[1.75rem]">
+              Saahibi
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={focusEmailForm}
+            className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 md:px-6"
+          >
+            Get Early Access
+          </button>
+        </div>
+      </header>
+
+      <main className="pt-16 md:pt-[4.5rem]">
+        {/* Hero */}
+        <section className="relative mx-auto grid min-h-[calc(100vh-100px)] max-w-6xl items-center gap-12 px-6 pb-20 pt-4 md:grid-cols-2 md:gap-10 md:px-10 md:pb-28 md:pt-6 lg:gap-16">
+          <div
+            aria-hidden
+            className="absolute right-[-20%] top-1/2 -z-0 hidden h-[90%] w-[80%] -translate-y-1/2 rounded-full bg-primary-soft/80 md:block"
+          />
+
+          <motion.div
+            className="relative z-10 max-w-xl"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <p className="font-serif text-4xl font-semibold tracking-tight text-primary sm:text-5xl lg:text-[3.5rem]">
+              Saahibi
+            </p>
+            <h1 className="mt-4 font-serif text-[2.1rem] font-semibold leading-[1.15] tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem]">
+              Learn Arabic directly from the Quran
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
+              Saahibi teaches Arabic grammar and vocabulary through the Quran&apos;s own words,
+              not through words that never appear in it.
+            </p>
+
+            <div className="mt-8 md:mt-10">
+              <WaitlistForm
+                {...formProps}
+                inputRef={emailInputRef}
+                idPrefix="hero"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="relative z-10 flex justify-center"
+            initial={{ opacity: 0, y: 32, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
+          >
+            <PhoneVideo src="/demo/Area3.mp4" autoPlayOnMount />
+          </motion.div>
+        </section>
+
+        {/* Who we built this for */}
+        <section className="relative mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+              Who did we build this for?
+            </h2>
+          </Reveal>
+
+          <Reveal
+            className="mx-auto mt-12 grid max-w-4xl gap-12 md:mt-16 md:grid-cols-2 md:gap-16"
+            delay={0.15}
+            y={32}
+          >
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                For
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
+                Regular Muslims who read and memorize the Quran, and want to learn Arabic
+                purely to understand the Quran - not for work or marriage abroad.
+                They already know letters and tajweed (may even be a hafidh), but
+                don&apos;t know what the words actually mean.
+              </p>
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                Who need
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
+                To stop relying on translations, especially when they pray, recite from memory, or read the Quran
+                without a translation.
+              </p>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Feature rows */}
+        <div className="space-y-24 py-8 md:space-y-32 md:py-16">
+          {FEATURES.map((feature) => (
+            <FeatureRow key={feature.src} {...feature} />
+          ))}
+        </div>
+
+        {/* Quran-only */}
+        <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+              Only Arabic from the Quran
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
+              Other apps teach Arabic for the marketplace - travel, jobs, everyday chat. Saahibi only uses grammar and vocabulary
+              that actually appear in the Quran, so every minute of study serves
+              understanding the Quran.
+            </p>
+          </Reveal>
+
+          <QuranOnlyAnimation />
+        </section>
+
+        {/* Two axes */}
+        <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+              Don&apos;t memorize the whole Quran word by word
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
+              Most apps push you to grind ~20,000 unique words one by one.
+              Saahibi flips that - learn about 1,500 roots and a few patterns,
+              and unlock the whole Quran systemically.
+            </p>
+          </Reveal>
+
+          <RootsPatternsAnimation />
+        </section>
+
+        {/* Closing CTA */}
+        <section className="relative border-t border-border/70 bg-primary-soft/40 px-6 py-20 md:px-10 md:py-24">
+          <Reveal className="mx-auto max-w-xl text-center">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl">
+              Start with Saahibi
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-text-secondary md:text-lg">
+              Join the waitlist and be first to learn Arabic directly from the
+              Quran.
+            </p>
+            <div className="mt-8 text-left">
+              <WaitlistForm {...formProps} idPrefix="footer" />
+            </div>
+          </Reveal>
+        </section>
+      </main>
+    </div>
+  );
+}
