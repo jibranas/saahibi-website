@@ -9,6 +9,7 @@ import {
   type Ref,
 } from "react";
 import { motion } from "motion/react";
+import posthog from "posthog-js";
 import QuranOnlyAnimation from "@/components/QuranOnlyAnimation";
 import RootsPatternsAnimation from "@/components/RootsPatternsAnimation";
 
@@ -223,6 +224,10 @@ export default function LandingPage() {
   const emailInputRef = useRef<HTMLInputElement>(null);
 
   const focusEmailForm = () => {
+    posthog.capture("waitlist_cta_clicked", {
+      cta_location: "header",
+    });
+
     emailInputRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "center",
@@ -249,6 +254,7 @@ export default function LandingPage() {
         return;
       }
 
+      posthog.capture("waitlist_submission_completed");
       setIsSubmitSuccess(true);
       setEmail("");
     } catch {
