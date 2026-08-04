@@ -17,7 +17,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const FEATURES = [
   {
-    title: "Learn grammar by pattern",
+    title: "Learn grammar by patterns",
     body: "Saahibi trains you to recognize repeating Quranic word patterns - which is the real beauty of Quranic Arabic.",
     src: "/demo/quranic-grammar.mp4",
     reverse: false,
@@ -320,7 +320,38 @@ export default function LandingPage() {
               Saahibi
             </p>
             <h1 className="mt-4 font-serif text-[2.1rem] font-semibold leading-[1.15] tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem]">
-              Learn Arabic directly from the Quran
+              Learn Arabic to understand the Quran,{" "}
+              <span className="relative inline-block whitespace-nowrap px-2.5 py-1">
+                <span className="relative z-10">using</span>
+                <svg
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[2.15em] w-[155%] -translate-x-1/2 -translate-y-1/2 overflow-visible text-accent"
+                  viewBox="0 0 140 80"
+                  fill="none"
+                >
+                  <motion.path
+                    d="M14 40C12 16 40 8 70 9C104 10 126 18 125 40C124 62 100 70 70 69C38 68 16 62 14 40Z"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.95 }}
+                    transition={{ duration: 0.85, ease: EASE, delay: 0.45 }}
+                  />
+                  <motion.path
+                    d="M18 41C17 20 42 12 71 13C100 14 121 20 120 40C119 58 98 65 71 64C42 63 19 59 18 41Z"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.5 }}
+                    transition={{ duration: 0.7, ease: EASE, delay: 0.6 }}
+                  />
+                </svg>
+              </span>{" "}
+              the Quran.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
               Saahibi teaches Arabic grammar and vocabulary through the Quran&apos;s own words,
@@ -382,9 +413,30 @@ export default function LandingPage() {
           </Reveal>
         </section>
 
-        {/* Feature rows */}
+        {/* Feature: grammar */}
+        <div className="py-8 md:py-16">
+          <FeatureRow {...FEATURES[0]} />
+        </div>
+
+        {/* Two axes */}
+        <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+              Don&apos;t memorize all the words in the Quran one by one
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
+              Most apps push you to grind ~20,000 unique words one by one. 
+              Saahibi flips that - learn about 1,500 roots and a few patterns,
+              and unlock the whole Quran systemically.
+            </p>
+          </Reveal>
+
+          <RootsPatternsAnimation />
+        </section>
+
+        {/* Remaining feature rows */}
         <div className="space-y-24 py-8 md:space-y-32 md:py-16">
-          {FEATURES.map((feature) => (
+          {FEATURES.slice(1).map((feature) => (
             <FeatureRow key={feature.src} {...feature} />
           ))}
         </div>
@@ -403,22 +455,6 @@ export default function LandingPage() {
           </Reveal>
 
           <QuranOnlyAnimation />
-        </section>
-
-        {/* Two axes */}
-        <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
-              Don&apos;t memorize the whole Quran word by word
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
-              Most apps push you to grind ~20,000 unique words one by one.
-              Saahibi flips that - learn about 1,500 roots and a few patterns,
-              and unlock the whole Quran systemically.
-            </p>
-          </Reveal>
-
-          <RootsPatternsAnimation />
         </section>
 
         {/* Closing CTA */}
