@@ -139,7 +139,8 @@ function WaitlistForm({
     return (
       <div className="rounded-2xl border border-border bg-primary-soft/60 px-5 py-4">
         <p className="text-sm font-medium text-primary md:text-base">
-          Thank you for joining the waitlist!
+          Thank you for joining the waitlist — we&apos;ll email you when the app
+          is ready.
         </p>
       </div>
     );
@@ -169,7 +170,7 @@ function WaitlistForm({
           disabled={isSubmitting}
           className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          {isSubmitting ? "Submitting…" : "Get Early Access"}
+          {isSubmitting ? "Submitting…" : "Join the Waitlist"}
         </button>
       </form>
 
@@ -297,7 +298,7 @@ export default function LandingPage() {
             onClick={focusEmailForm}
             className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 md:px-6"
           >
-            Get Early Access
+            Join the Waitlist
           </button>
         </div>
       </header>
