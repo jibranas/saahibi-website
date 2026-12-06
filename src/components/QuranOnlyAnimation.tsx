@@ -55,7 +55,7 @@ export default function QuranOnlyAnimation() {
       role="img"
       aria-label="Everyday Arabic words fade away while Quranic words remain — only from the Quran"
     >
-      <div className="rounded-2xl border border-border bg-white/80 px-4 pb-5 pt-6 shadow-[0_16px_40px_-28px_rgba(18,62,51,0.35)] sm:px-6 sm:pb-6 sm:pt-8">
+      <div className="rounded-2xl border border-border bg-surface px-4 pb-5 pt-6 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.8)] sm:px-6 sm:pb-6 sm:pt-8">
         <div
           ref={panelRef}
           className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden"
@@ -69,8 +69,8 @@ export default function QuranOnlyAnimation() {
                 key={chip.id}
                 className={`absolute whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium tracking-wide ${
                   isEveryday
-                    ? "border border-border bg-[#f3f0e6] text-[#9b998c]"
-                    : "border border-primary/20 bg-primary-soft text-primary"
+                    ? "border border-border bg-surface-alt text-text-muted"
+                    : "border border-[rgba(255,178,36,0.3)] bg-primary-soft text-primary"
                 }`}
                 initial={{
                   opacity: 0,
@@ -91,8 +91,8 @@ export default function QuranOnlyAnimation() {
                           top: `${chip.fy}%`,
                           filter: isEveryday ? "blur(2px)" : "blur(0px)",
                           boxShadow: isEveryday
-                            ? "0 0 0 0 rgba(18,62,51,0)"
-                            : "0 10px 24px -14px rgba(18,62,51,0.5)",
+                            ? "0 0 0 0 rgba(255,178,36,0)"
+                            : "0 10px 24px -12px rgba(255,178,36,0.35)",
                         }
                       : { opacity: 1, scale: 1 }
                 }
@@ -115,7 +115,7 @@ export default function QuranOnlyAnimation() {
               >
                 <span
                   className={
-                    struckOut ? "line-through decoration-[#9b998c]" : undefined
+                    struckOut ? "line-through decoration-text-muted" : undefined
                   }
                 >
                   {chip.label}
@@ -125,7 +125,7 @@ export default function QuranOnlyAnimation() {
           })}
 
           <motion.p
-            className="absolute inset-x-0 bottom-[10%] text-center font-serif text-xl font-semibold text-accent sm:text-2xl"
+            className="absolute inset-x-0 bottom-[10%] text-center font-display text-2xl font-extrabold uppercase tracking-wide text-accent sm:text-3xl"
             initial={{ opacity: 0, y: 12 }}
             animate={filtered ? { opacity: 1, y: 0 } : undefined}
             transition={

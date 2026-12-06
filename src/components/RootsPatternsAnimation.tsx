@@ -96,33 +96,33 @@ export default function RootsPatternsAnimation() {
       role="img"
       aria-label="Chart showing that about 1,500 roots and a few patterns unlock around 20,000 Quranic words"
     >
-      <div className="rounded-2xl border border-border bg-white/80 px-4 pb-5 pt-6 shadow-[0_16px_40px_-28px_rgba(18,62,51,0.35)] sm:px-6 sm:pb-6 sm:pt-8">
+      <div className="rounded-2xl border border-border bg-surface px-4 pb-5 pt-6 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.8)] sm:px-6 sm:pb-6 sm:pt-8">
         <div ref={chartRef} className="relative mx-auto aspect-[4/3] w-full max-w-xl">
           {/* Plot area with padding for labels */}
           <div className="absolute inset-[12%_8%_18%_18%] sm:inset-[10%_6%_16%_16%]">
             {/* X axis */}
             <motion.div
-              className="absolute bottom-0 left-0 h-[3px] w-full origin-left rounded-full bg-[#d9a441]"
+              className="absolute bottom-0 left-0 h-[3px] w-full origin-left rounded-full bg-primary"
               variants={axisVariants(0)}
               initial="hidden"
               animate={state}
             >
               <span
                 aria-hidden
-                className="absolute -right-1 top-1/2 h-0 w-0 -translate-y-1/2 border-y-[6px] border-l-[10px] border-y-transparent border-l-[#d9a441]"
+                className="absolute -right-1 top-1/2 h-0 w-0 -translate-y-1/2 border-y-[6px] border-l-[10px] border-y-transparent border-l-primary"
               />
             </motion.div>
 
             {/* Y axis */}
             <motion.div
-              className="absolute bottom-0 left-0 h-full w-[3px] origin-bottom rounded-full bg-[#b3392f]"
+              className="absolute bottom-0 left-0 h-full w-[3px] origin-bottom rounded-full bg-root-letters"
               variants={axisVariants(0.5)}
               initial="hidden"
               animate={state}
             >
               <span
                 aria-hidden
-                className="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[6px] border-b-[10px] border-x-transparent border-b-[#b3392f]"
+                className="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[6px] border-b-[10px] border-x-transparent border-b-root-letters"
               />
             </motion.div>
 
@@ -136,7 +136,7 @@ export default function RootsPatternsAnimation() {
               {balls.map((ball) => (
                 <motion.span
                   key={ball.id}
-                  className="absolute rounded-full bg-[#1d5c46] shadow-[inset_-1px_-1px_2px_rgba(0,0,0,0.12)]"
+                  className="absolute rounded-full bg-particle shadow-[inset_-1px_-1px_2px_rgba(0,0,0,0.25)]"
                   variants={ballVariants}
                   style={{
                     left: `${ball.x}%`,
@@ -152,7 +152,7 @@ export default function RootsPatternsAnimation() {
 
             {/* Payoff label */}
             <motion.p
-              className="absolute right-0 top-0 max-w-[11rem] text-right text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-[#1d5c46] sm:max-w-[14rem] sm:text-xs md:text-sm"
+              className="absolute right-0 top-0 max-w-[11rem] text-right text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-particle sm:max-w-[14rem] sm:text-xs md:text-sm"
               variants={labelVariants(PAYOFF_DELAY)}
               initial="hidden"
               animate={state}
@@ -163,7 +163,7 @@ export default function RootsPatternsAnimation() {
 
           {/* Axis labels outside plot */}
           <motion.p
-            className="absolute bottom-[4%] left-[18%] right-[8%] text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#d9a441] sm:left-[16%] sm:text-xs"
+            className="absolute bottom-[4%] left-[18%] right-[8%] text-center text-[11px] font-bold uppercase tracking-[0.12em] text-primary sm:left-[16%] sm:text-xs"
             variants={labelVariants(0.35)}
             initial="hidden"
             animate={state}
@@ -171,7 +171,7 @@ export default function RootsPatternsAnimation() {
             A few patterns
           </motion.p>
           <motion.p
-            className="absolute bottom-[18%] left-0 top-[12%] flex w-[14%] items-center justify-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#b3392f] sm:w-[13%] sm:text-xs"
+            className="absolute bottom-[18%] left-0 top-[12%] flex w-[14%] items-center justify-center text-[11px] font-bold uppercase tracking-[0.12em] text-root-letters sm:w-[13%] sm:text-xs"
             variants={labelVariants(0.85)}
             initial="hidden"
             animate={state}

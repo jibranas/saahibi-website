@@ -75,7 +75,7 @@ function PhoneVideo({
 
   return (
     <div ref={containerRef} className={`mx-auto w-full max-w-[300px] md:max-w-[340px] ${className}`}>
-      <div className="rounded-[2.4rem] border-[6px] border-[#1a1a18] bg-[#1a1a18] p-[10px] shadow-[0_28px_60px_-24px_rgba(18,62,51,0.4)]">
+      <div className="rounded-[2.4rem] border-[6px] border-border-strong bg-surface-alt p-[10px] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.8),0_0_80px_-30px_var(--primary-glow)]">
         <div className="overflow-hidden rounded-[1.85rem] bg-black">
           <video
             ref={videoRef}
@@ -137,7 +137,7 @@ function WaitlistForm({
 }) {
   if (isSubmitSuccess) {
     return (
-      <div className="rounded-2xl border border-border bg-primary-soft/60 px-5 py-4">
+      <div className="rounded-2xl border border-border bg-primary-soft px-5 py-4">
         <p className="text-sm font-medium text-primary md:text-base">
           Thank you for joining the waitlist — we&apos;ll email you when the app
           is ready.
@@ -163,7 +163,7 @@ function WaitlistForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
-          className="min-w-0 flex-1 rounded-xl border border-border bg-white px-4 py-3 text-[15px] text-text-primary outline-none transition placeholder:text-text-muted focus:border-primary/40"
+          className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-4 py-3 text-[15px] text-text-primary outline-none transition placeholder:text-text-muted focus:border-primary"
         />
         <button
           type="submit"
@@ -175,7 +175,7 @@ function WaitlistForm({
       </form>
 
       {error && (
-        <p className="mt-3 text-sm text-[#b3392f]" role="alert">
+        <p className="mt-3 text-sm text-danger" role="alert">
           {error}
         </p>
       )}
@@ -199,7 +199,7 @@ function FeatureRow({
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14 md:px-10">
       <Reveal className={reverse ? "md:order-2" : undefined}>
-        <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl">
+        <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary md:text-5xl">
           {title}
         </h2>
         <p className="mt-4 max-w-md text-base leading-relaxed text-text-secondary md:text-lg">
@@ -278,17 +278,17 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background text-text-primary">
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--primary-soft)_0%,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_var(--accent-soft)_0%,_transparent_45%)]"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,178,36,0.08)_0%,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(214,58,249,0.08)_0%,_transparent_45%)]"
       />
 
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-border bg-[rgba(18,20,31,0.9)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-[4.5rem] md:px-10">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden
               className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
             />
-            <span className="font-serif text-2xl font-semibold tracking-tight text-primary md:text-[1.75rem]">
+            <span className="font-display text-3xl font-extrabold uppercase tracking-wide text-primary md:text-[2rem]">
               Saahibi
             </span>
           </div>
@@ -308,7 +308,7 @@ export default function LandingPage() {
         <section className="relative mx-auto grid min-h-[calc(100vh-100px)] max-w-6xl items-center gap-12 px-6 pb-20 pt-4 md:grid-cols-2 md:gap-10 md:px-10 md:pb-28 md:pt-6 lg:gap-16">
           <div
             aria-hidden
-            className="absolute right-[-20%] top-1/2 -z-0 hidden h-[90%] w-[80%] -translate-y-1/2 rounded-full bg-primary-soft/80 md:block"
+            className="absolute right-[-20%] top-1/2 -z-0 hidden h-[90%] w-[80%] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,_rgba(255,178,36,0.12)_0%,_transparent_65%)] md:block"
           />
 
           <motion.div
@@ -317,10 +317,10 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <p className="font-serif text-4xl font-semibold tracking-tight text-primary sm:text-5xl lg:text-[3.5rem]">
+            <p className="font-display text-5xl font-extrabold uppercase tracking-wide text-primary sm:text-6xl lg:text-[4.25rem]">
               Saahibi
             </p>
-            <h1 className="mt-4 font-serif text-[2.1rem] font-semibold leading-[1.15] tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-4 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary sm:text-5xl lg:text-[3.5rem]">
               Learn Arabic to understand the Quran,{" "}
               <span className="relative inline-block whitespace-nowrap px-2.5 py-1">
                 <span className="relative z-10">using</span>
@@ -381,7 +381,7 @@ export default function LandingPage() {
         {/* Who we built this for */}
         <section className="relative mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary md:text-5xl lg:text-[3.25rem]">
               Who did we build this for?
             </h2>
           </Reveal>
@@ -392,7 +392,7 @@ export default function LandingPage() {
             y={32}
           >
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+              <p className="font-display text-base font-semibold uppercase tracking-[0.12em] text-accent">
                 For
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -403,7 +403,7 @@ export default function LandingPage() {
               </p>
             </div>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+              <p className="font-display text-base font-semibold uppercase tracking-[0.12em] text-accent">
                 Who need
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -422,7 +422,7 @@ export default function LandingPage() {
         {/* Two axes */}
         <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary md:text-5xl lg:text-[3.25rem]">
               Don&apos;t memorize all the words in the Quran one by one
             </h2>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -445,7 +445,7 @@ export default function LandingPage() {
         {/* Quran-only */}
         <section className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary md:text-5xl lg:text-[3.25rem]">
               Only Arabic from the Quran
             </h2>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -459,9 +459,9 @@ export default function LandingPage() {
         </section>
 
         {/* Closing CTA */}
-        <section className="relative border-t border-border/70 bg-primary-soft/40 px-6 py-20 md:px-10 md:py-24">
+        <section className="relative border-t border-border bg-surface px-6 py-20 md:px-10 md:py-24">
           <Reveal className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary md:text-4xl">
+            <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary md:text-5xl">
               Start with Saahibi
             </h2>
             <p className="mt-4 text-base leading-relaxed text-text-secondary md:text-lg">
