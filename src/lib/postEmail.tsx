@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react";
 import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
 import PostEmail from "@/emails/PostEmail";
-import { bodyText, displayHeading } from "@/emails/Layout";
+import { bodyText, CtaButton, displayHeading } from "@/emails/Layout";
 import { absoluteUrl, formatPostDate, type Post } from "@/lib/blog";
 import { theme } from "@/lib/theme";
 
@@ -101,6 +101,34 @@ const emailComponents = {
           {reference}
         </p>
       )}
+    </div>
+  ),
+  Screenshot: ({ src, alt }: { src: string; alt: string }) => (
+    <div style={{ textAlign: "center", margin: "24px 0" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={absoluteUrl(src)}
+        alt={alt}
+        width="260"
+        style={{
+          width: "260px",
+          maxWidth: "100%",
+          borderRadius: "20px",
+          border: `1px solid ${theme.borderStrong}`,
+        }}
+      />
+    </div>
+  ),
+  AppLinks: ({ android, ios }: { android: string; ios: string }) => (
+    <div style={{ textAlign: "center", margin: "24px 0" }}>
+      {[
+        { href: android, label: "Get it on Android" },
+        { href: ios, label: "Get it on iPhone" },
+      ].map(({ href, label }) => (
+        <div key={label} style={{ margin: "0 0 12px" }}>
+          <CtaButton href={href}>{label}</CtaButton>
+        </div>
+      ))}
     </div>
   ),
   Callout: ({ children }: { children: ReactNode }) => (

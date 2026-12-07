@@ -26,6 +26,12 @@ export default function SiteFooter() {
           >
             RSS
           </a>
+          <Link
+            href="/privacy-policy"
+            className="transition-colors hover:text-primary"
+          >
+            Privacy
+          </Link>
         </nav>
         <p>&copy; {new Date().getFullYear()} Saahibi</p>
       </div>

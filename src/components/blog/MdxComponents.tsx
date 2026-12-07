@@ -45,6 +45,35 @@ function Callout({ children }: { children: ReactNode }) {
   );
 }
 
+function Screenshot({ src, alt }: { src: string; alt: string }) {
+  return (
+    <span className="not-prose my-8 block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="mx-auto w-full max-w-[300px] rounded-3xl border border-border-strong shadow-[0_28px_60px_-24px_rgba(0,0,0,0.8),0_0_80px_-30px_var(--primary-glow)]"
+      />
+    </span>
+  );
+}
+
+function AppLinks({ android, ios }: { android: string; ios: string }) {
+  const buttonClass =
+    "inline-block rounded-full bg-primary px-6 py-3 text-center text-sm font-medium text-on-primary transition-opacity hover:opacity-90";
+  return (
+    <span className="not-prose my-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={android} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+        Get it on Android
+      </a>
+      <a href={ios} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+        Get it on iPhone
+      </a>
+    </span>
+  );
+}
+
 function Img(props: ComponentPropsWithoutRef<"img">) {
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
   return <img loading="lazy" className="rounded-2xl" {...props} />;
@@ -64,6 +93,8 @@ export const mdxComponents = {
   Arabic,
   Ayah,
   Callout,
+  Screenshot,
+  AppLinks,
   img: Img,
   a: Anchor,
 };
