@@ -1,0 +1,144 @@
+import { evaluate } from "@mdx-js/mdx";
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react";
+import * as runtime from "react/jsx-runtime";
+import remarkGfm from "remark-gfm";
+import PostEmail from "@/emails/PostEmail";
+import { bodyText, displayHeading } from "@/emails/Layout";
+import { absoluteUrl, formatPostDate, type Post } from "@/lib/blog";
+import { theme } from "@/lib/theme";
+
+const arabic: CSSProperties = {
+  color: theme.rootLetters,
+  fontSize: "1.25em",
+};
+
+const emailComponents = {
+  p: (props: ComponentPropsWithoutRef<"p">) => <p style={bodyText} {...props} />,
+  h2: (props: ComponentPropsWithoutRef<"h2">) => (
+    <h2 style={{ ...displayHeading, fontSize: "26px", margin: "28px 0 12px" }} {...props} />
+  ),
+  h3: (props: ComponentPropsWithoutRef<"h3">) => (
+    <h3 style={{ ...displayHeading, fontSize: "22px", margin: "24px 0 10px" }} {...props} />
+  ),
+  a: ({ href = "", ...props }: ComponentPropsWithoutRef<"a">) => (
+    <a href={absoluteUrl(href)} style={{ color: theme.primary }} {...props} />
+  ),
+  strong: (props: ComponentPropsWithoutRef<"strong">) => (
+    <strong style={{ color: theme.textPrimary }} {...props} />
+  ),
+  blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
+    <blockquote
+      style={{
+        borderLeft: `3px solid ${theme.accent}`,
+        margin: "20px 0",
+        padding: "2px 0 2px 16px",
+        color: theme.textPrimary,
+      }}
+      {...props}
+    />
+  ),
+  ul: (props: ComponentPropsWithoutRef<"ul">) => (
+    <ul style={{ ...bodyText, paddingLeft: "22px" }} {...props} />
+  ),
+  ol: (props: ComponentPropsWithoutRef<"ol">) => (
+    <ol style={{ ...bodyText, paddingLeft: "22px" }} {...props} />
+  ),
+  li: (props: ComponentPropsWithoutRef<"li">) => (
+    <li style={{ margin: "0 0 6px" }} {...props} />
+  ),
+  hr: () => (
+    <hr style={{ border: "none", borderTop: `1px solid ${theme.border}`, margin: "28px 0" }} />
+  ),
+  img: ({ src = "", alt = "" }: ComponentPropsWithoutRef<"img">) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={absoluteUrl(String(src))}
+      alt={alt}
+      width="100%"
+      style={{ width: "100%", borderRadius: "16px", margin: "8px 0 16px" }}
+    />
+  ),
+  Arabic: ({ children }: { children: ReactNode }) => (
+    <span dir="rtl" lang="ar" style={arabic}>
+      {children}
+    </span>
+  ),
+  Ayah: ({ children, reference }: { children: ReactNode; reference?: string }) => (
+    <div
+      style={{
+        backgroundColor: theme.surfaceAlt,
+        border: `1px solid ${theme.border}`,
+        borderRadius: "16px",
+        padding: "18px 20px",
+        margin: "20px 0",
+      }}
+    >
+      <p
+        dir="rtl"
+        lang="ar"
+        style={{
+          margin: 0,
+          textAlign: "right",
+          fontSize: "24px",
+          lineHeight: 2,
+          color: theme.textPrimary,
+        }}
+      >
+        {children}
+      </p>
+      {reference && (
+        <p
+          style={{
+            margin: "8px 0 0",
+            fontFamily: theme.fontDisplay,
+            fontSize: "13px",
+            fontWeight: 600,
+            textTransform: "uppercase",
+            letterSpacing: "0.12em",
+            color: theme.primary,
+          }}
+        >
+          {reference}
+        </p>
+      )}
+    </div>
+  ),
+  Callout: ({ children }: { children: ReactNode }) => (
+    <div
+      style={{
+        backgroundColor: theme.primarySoft,
+        border: `1px solid ${theme.primary}`,
+        borderRadius: "16px",
+        padding: "14px 20px",
+        margin: "20px 0",
+        color: theme.textPrimary,
+      }}
+    >
+      {children}
+    </div>
+  ),
+};
+
+export function postEmailSubject(post: Post) {
+  return post.title.trim();
+}
+
+export async function buildPostEmail(post: Post) {
+  const { default: Content } = await evaluate(post.content, {
+    ...runtime,
+    format: post.format,
+    remarkPlugins: [remarkGfm],
+  });
+
+  return (
+    <PostEmail
+      title={post.title}
+      description={post.description}
+      date={formatPostDate(post.date)}
+      url={absoluteUrl(`/blog/${post.slug}`)}
+      coverUrl={post.cover ? absoluteUrl(post.cover) : undefined}
+    >
+      <Content components={emailComponents} />
+    </PostEmail>
+  );
+}

@@ -1,14 +1,8 @@
 import { NextResponse } from "next/server";
-import { createBeehiivSubscription } from "@/lib/beehiiv";
+import { normalizeEmail } from "@/lib/email";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Waitlist } from "@/lib/models/waitlist";
-
-function normalizeEmail(email: unknown): string | null {
-  if (typeof email !== "string") return null;
-  const trimmed = email.trim().toLowerCase();
-  if (!trimmed || !trimmed.includes("@")) return null;
-  return trimmed;
-}
+import { addContact, sendWelcomeEmail } from "@/lib/resend";
 
 export async function POST(req: Request) {
   try {
@@ -31,21 +25,26 @@ export async function POST(req: Request) {
 
     const waitlistEntry = await Waitlist.create({ email });
 
-    // Keep the lead even if Beehiiv is down; sync is best-effort after Mongo save.
-    const beehiiv = await createBeehiivSubscription(email);
-    if (!beehiiv.ok) {
-      console.error("Beehiiv sync failed after Mongo save:", {
+    // Keep the lead even if Resend is down; sync is best-effort after Mongo save.
+    const [contact, welcome] = await Promise.all([
+      addContact(email),
+      sendWelcomeEmail(email),
+    ]);
+    if (!contact.ok) {
+      console.error("Resend contact sync failed after Mongo save:", {
         email,
-        status: beehiiv.status,
-        error: beehiiv.error,
+        error: contact.error,
       });
+    }
+    if (!welcome.ok) {
+      console.error("Welcome email failed:", { email, error: welcome.error });
     }
 
     return NextResponse.json(
       {
         message: "Successfully joined waitlist",
         data: waitlistEntry,
-        beehiivSynced: beehiiv.ok,
+        resendSynced: contact.ok,
       },
       { status: 201 }
     );

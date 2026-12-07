@@ -6,24 +6,39 @@
     "dev": "next dev -p 4008",
     "build": "next build",
     "start": "next start -p 4008",
-    "lint": "next lint"
+    "lint": "next lint",
+    "email:dev": "email dev --dir src/emails --port 4009",
+    "import:beehiiv": "tsx --env-file=.env scripts/import-beehiiv-posts.ts",
+    "import:subscribers": "tsx --env-file=.env scripts/import-subscribers.ts"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "@react-email/components": "^1.0.12",
+    "gray-matter": "^4.0.3",
     "mongoose": "^8.8.3",
     "motion": "^12.43.0",
     "next": "^15.5.22",
+    "next-mdx-remote": "^6.0.0",
     "posthog-js": "^1.409.5",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "reading-time": "^1.5.0",
+    "remark-gfm": "^4.0.1",
+    "resend": "^6.42.0",
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^20",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
+    "@types/turndown": "^5.0.6",
     "eslint": "^8",
     "eslint-config-next": "^15.5.22",
     "postcss": "^8",
+    "react-email": "^6.11.19",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

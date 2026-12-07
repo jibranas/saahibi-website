@@ -12,6 +12,8 @@ import { motion } from "motion/react";
 import posthog from "posthog-js";
 import QuranOnlyAnimation from "@/components/QuranOnlyAnimation";
 import RootsPatternsAnimation from "@/components/RootsPatternsAnimation";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -281,18 +283,8 @@ export default function LandingPage() {
         className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,178,36,0.08)_0%,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(214,58,249,0.08)_0%,_transparent_45%)]"
       />
 
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-border bg-[rgba(18,20,31,0.9)] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-[4.5rem] md:px-10">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
-            />
-            <span className="font-display text-3xl font-extrabold uppercase tracking-wide text-primary md:text-[2rem]">
-              Saahibi
-            </span>
-          </div>
-
+      <SiteHeader
+        action={
           <button
             type="button"
             onClick={focusEmailForm}
@@ -300,8 +292,8 @@ export default function LandingPage() {
           >
             Join the Waitlist
           </button>
-        </div>
-      </header>
+        }
+      />
 
       <main className="pt-16 md:pt-[4.5rem]">
         {/* Hero */}
@@ -470,6 +462,8 @@ export default function LandingPage() {
           </Reveal>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
