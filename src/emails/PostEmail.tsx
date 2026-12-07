@@ -64,5 +64,4 @@ PostEmail.PreviewProps = {
     "Two reflections from Surat Maryam: the Name Ibrahim chose when warning his father, and the two kinds of inheritance.",
   date: "August 9, 2026",
   url: "https://saahibi.com/blog/your-final-inheritance",
-  coverUrl: "https://saahibi.com/blog/your-final-inheritance/image-0.png",
 } satisfies PostEmailProps;
