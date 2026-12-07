@@ -31,6 +31,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   const url = absoluteUrl(`/blog/${post.slug}`);
+  const image = absoluteUrl(post.cover ?? "/opengraph-image.png");
   return {
     title: `${post.title} — Saahibi`,
     description: post.description,
@@ -41,12 +42,13 @@ export async function generateMetadata({
       title: post.title,
       description: post.description,
       publishedTime: post.date,
-      images: post.cover ? [absoluteUrl(post.cover)] : undefined,
+      images: [image],
     },
     twitter: {
-      card: post.cover ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: [image],
     },
   };
 }

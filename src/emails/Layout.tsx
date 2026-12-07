@@ -4,6 +4,7 @@ import {
   Container,
   Head,
   Html,
+  Img,
   Link,
   Preview,
   Section,
@@ -94,13 +95,13 @@ export default function Layout({
         <Container style={{ maxWidth: "600px", padding: "0 20px" }}>
           <Section style={{ paddingBottom: "24px" }}>
             <Link href={siteUrl} style={{ textDecoration: "none" }}>
-              <span
+              <Img
+                src={`${siteUrl}/logo@2x.png`}
+                alt=""
+                width="44"
+                height="27"
                 style={{
                   display: "inline-block",
-                  width: "10px",
-                  height: "10px",
-                  borderRadius: "999px",
-                  backgroundColor: theme.accent,
                   marginRight: "10px",
                   verticalAlign: "middle",
                 }}

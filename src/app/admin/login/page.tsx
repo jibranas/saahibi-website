@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 
@@ -38,6 +39,14 @@ function LoginForm() {
       onSubmit={handleSubmit}
       className="w-full max-w-sm rounded-3xl border border-border bg-surface p-8"
     >
+      <Image
+        src="/logo.png"
+        alt=""
+        width={512}
+        height={313}
+        priority
+        className="mb-4 h-auto w-16"
+      />
       <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide text-primary">
         Saahibi Admin
       </h1>

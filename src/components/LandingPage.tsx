@@ -9,6 +9,7 @@ import {
   type Ref,
 } from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import posthog from "posthog-js";
 import QuranOnlyAnimation from "@/components/QuranOnlyAnimation";
 import RootsPatternsAnimation from "@/components/RootsPatternsAnimation";
@@ -288,7 +289,7 @@ export default function LandingPage() {
           <button
             type="button"
             onClick={focusEmailForm}
-            className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 md:px-6"
+            className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 sm:px-5 md:px-6"
           >
             Join the Waitlist
           </button>
@@ -309,6 +310,14 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
           >
+            <Image
+              src="/logo.png"
+              alt="Saahibi logo"
+              width={512}
+              height={313}
+              priority
+              className="mb-4 h-auto w-24 md:w-32"
+            />
             <p className="font-display text-5xl font-extrabold uppercase tracking-wide text-primary sm:text-6xl lg:text-[4.25rem]">
               Saahibi
             </p>
