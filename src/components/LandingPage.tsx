@@ -396,19 +396,15 @@ export default function LandingPage() {
                 For
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
-                Regular Muslims who read and memorize the Quran, and want to learn Arabic
-                purely to understand the Quran - not for work or marriage abroad.
-                They already know letters and tajweed (may even be a hafidh), but
-                don&apos;t know what the words actually mean.
+                Muslims who read and memorize the Quran, but have no idea what the words mean.
               </p>
             </div>
             <div>
               <p className="font-display text-base font-semibold uppercase tracking-[0.12em] text-accent">
-                Who need
+                Who want
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-secondary md:text-lg">
-                To stop relying on translations, especially when they pray, recite from memory, or read the Quran
-                without a translation.
+                To deeply understand the meaning of the Quran, without relying on translations.
               </p>
             </div>
           </Reveal>
