@@ -67,9 +67,10 @@ export default function QuranOnlyAnimation() {
             return (
               <motion.span
                 key={chip.id}
-                className={`absolute whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium tracking-wide ${
+                lang={isEveryday ? undefined : "ar"}
+                className={`absolute whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium ${
                   isEveryday
-                    ? "border border-border bg-surface-alt text-text-muted"
+                    ? "border border-border bg-surface-alt tracking-wide text-text-muted"
                     : "border border-[rgba(255,178,36,0.3)] bg-primary-soft text-primary"
                 }`}
                 initial={{

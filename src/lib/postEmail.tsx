@@ -8,6 +8,7 @@ import { absoluteUrl, formatPostDate, type Post } from "@/lib/blog";
 import { theme } from "@/lib/theme";
 
 const arabic: CSSProperties = {
+  fontFamily: theme.fontArabic,
   color: theme.rootLetters,
   fontSize: "1.25em",
 };
@@ -79,6 +80,7 @@ const emailComponents = {
         style={{
           margin: 0,
           textAlign: "right",
+          fontFamily: theme.fontArabic,
           fontSize: "24px",
           lineHeight: 2,
           color: theme.textPrimary,
@@ -131,6 +133,100 @@ const emailComponents = {
       ))}
     </div>
   ),
+  WordOrder: ({
+    word,
+    rest,
+    wordAt,
+    usualMeaning,
+    quranMeaning,
+    tag,
+  }: {
+    word: string;
+    rest: string;
+    wordAt: "start" | "end";
+    usualMeaning: string;
+    quranMeaning: string;
+    tag?: string;
+  }) => {
+    const chip = (
+      <span
+        style={{
+          backgroundColor: theme.primarySoft,
+          border: `1px solid ${theme.primary}`,
+          borderRadius: "10px",
+          color: theme.primary,
+          padding: "0 10px",
+        }}
+      >
+        {word}
+      </span>
+    );
+    const rows = [
+      { label: "Usual order", start: wordAt !== "start", meaning: usualMeaning },
+      { label: "Quran's order", start: wordAt === "start", meaning: quranMeaning, tag },
+    ];
+    return (
+      <div style={{ margin: "20px 0" }}>
+        {rows.map((row) => (
+          <div
+            key={row.label}
+            style={{
+              backgroundColor: theme.surfaceAlt,
+              border: `1px solid ${theme.border}`,
+              borderRadius: "16px",
+              padding: "16px 20px",
+              margin: "0 0 12px",
+            }}
+          >
+            <p
+              style={{
+                margin: 0,
+                fontFamily: theme.fontDisplay,
+                fontSize: "13px",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                letterSpacing: "0.12em",
+                color: theme.primary,
+              }}
+            >
+              {row.label}
+            </p>
+            <p
+              dir="rtl"
+              lang="ar"
+              style={{
+                margin: "8px 0",
+                textAlign: "right",
+                fontFamily: theme.fontArabic,
+                fontSize: "24px",
+                lineHeight: 2,
+                color: theme.textPrimary,
+              }}
+            >
+              {row.start ? (
+                <>
+                  {chip} {rest}
+                </>
+              ) : (
+                <>
+                  {rest} {chip}
+                </>
+              )}
+            </p>
+            <p style={{ ...bodyText, margin: 0, color: theme.textSecondary }}>
+              “{row.meaning}”
+              {row.tag && (
+                <span style={{ color: theme.accent }}>
+                  {"  ·  "}
+                  {row.tag}
+                </span>
+              )}
+            </p>
+          </div>
+        ))}
+      </div>
+    );
+  },
   Callout: ({ children }: { children: ReactNode }) => (
     <div
       style={{

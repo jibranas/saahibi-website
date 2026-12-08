@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import WordOrder from "@/components/blog/WordOrder";
 
 function Arabic({ children }: { children: ReactNode }) {
   return (
@@ -95,6 +96,7 @@ export const mdxComponents = {
   Callout,
   Screenshot,
   AppLinks,
+  WordOrder,
   img: Img,
   a: Anchor,
 };

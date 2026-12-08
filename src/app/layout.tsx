@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -12,6 +13,13 @@ const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   variable: "--font-barlow-condensed",
   weight: ["600", "800"],
+});
+
+const quranFont = localFont({
+  src: "./fonts/UthmanicHafs_V22.ttf",
+  variable: "--font-quran",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -32,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dmSans.variable} ${barlowCondensed.variable} font-sans antialiased`}
+        className={`${dmSans.variable} ${barlowCondensed.variable} ${quranFont.variable} font-sans antialiased`}
       >
         {children}
       </body>

@@ -31,6 +31,7 @@ export default {
       fontFamily: {
         sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-barlow-condensed)", "Arial Narrow", "sans-serif"],
+        arabic: ["var(--font-quran)", "Geeza Pro", "Noto Naskh Arabic", "serif"],
       },
       typography: {
         saahibi: {

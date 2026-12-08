@@ -17,4 +17,5 @@ export const theme = {
   rootLetters: "#ff6b70",
   fontSans: "'DM Sans', Helvetica, Arial, sans-serif",
   fontDisplay: "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif",
+  fontArabic: "'KFGQPC HAFS Uthmanic Script', 'Geeza Pro', 'Noto Naskh Arabic', serif",
 } as const;

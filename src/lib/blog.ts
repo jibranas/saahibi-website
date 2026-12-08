@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import { forArabicDisplay } from "@/lib/arabicDisplay";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -13,6 +14,7 @@ export type PostMeta = {
   cover?: string;
   draft: boolean;
   readingTime: string;
+  wordCount: number;
 };
 
 export type Post = PostMeta & { content: string; format: "md" | "mdx" };
@@ -21,16 +23,19 @@ function parsePostFile(fileName: string): Post {
   const slug = fileName.replace(/\.mdx?$/, "");
   const format = fileName.endsWith(".mdx") ? "mdx" : "md";
   const raw = fs.readFileSync(path.join(BLOG_DIR, fileName), "utf8");
-  const { data, content } = matter(raw);
+  const { data, content: rawContent } = matter(raw);
+  const content = forArabicDisplay(rawContent);
+  const stats = readingTime(content);
 
   return {
     slug,
-    title: String(data.title ?? slug),
-    description: String(data.description ?? ""),
+    title: forArabicDisplay(String(data.title ?? slug)),
+    description: forArabicDisplay(String(data.description ?? "")),
     date: new Date(data.date ?? Date.now()).toISOString(),
     cover: data.cover ? String(data.cover) : undefined,
     draft: Boolean(data.draft),
-    readingTime: readingTime(content).text,
+    readingTime: stats.text,
+    wordCount: stats.words,
     content,
     format,
   };
@@ -60,6 +65,14 @@ export function formatPostDate(iso: string) {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function formatPostMonth(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
     timeZone: "UTC",
   });
 }
