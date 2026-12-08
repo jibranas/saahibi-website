@@ -14,7 +14,6 @@ export type PostMeta = {
   cover?: string;
   draft: boolean;
   readingTime: string;
-  wordCount: number;
 };
 
 export type Post = PostMeta & { content: string; format: "md" | "mdx" };
@@ -35,7 +34,6 @@ function parsePostFile(fileName: string): Post {
     cover: data.cover ? String(data.cover) : undefined,
     draft: Boolean(data.draft),
     readingTime: stats.text,
-    wordCount: stats.words,
     content,
     format,
   };

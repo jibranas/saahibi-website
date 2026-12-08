@@ -85,11 +85,9 @@ export default function BlogIndexPage() {
                 <h2 className="text-xl font-bold leading-snug text-[#2a2c3a] transition-colors group-hover:text-accent">
                   {withArabic(post.title)}
                 </h2>
-                <p className="mt-2 leading-relaxed text-[#4a4d5e]">
-                  {post.description}{" "}
-                  <span className="whitespace-nowrap text-[#6e7390]">
-                    —{formatPostMonth(post.date)} | {post.wordCount.toLocaleString("en-US")} words.
-                  </span>
+                <p className="mt-2 leading-relaxed text-[#4a4d5e]">{post.description}</p>
+                <p className="mt-3 text-sm font-medium text-accent">
+                  {formatPostMonth(post.date)} · {post.readingTime}
                 </p>
               </div>
             </Link>
