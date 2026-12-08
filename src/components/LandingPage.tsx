@@ -289,7 +289,7 @@ export default function LandingPage() {
           <button
             type="button"
             onClick={focusEmailForm}
-            className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 sm:px-5 md:px-6"
+            className="whitespace-nowrap rounded-full bg-primary px-3 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 min-[380px]:px-4 sm:px-5 md:px-6"
           >
             Join the Waitlist
           </button>
@@ -322,38 +322,42 @@ export default function LandingPage() {
               Saahibi
             </p>
             <h1 className="mt-4 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-wide text-text-primary sm:text-5xl lg:text-[3.5rem]">
-              Learn Arabic to understand the Quran,{" "}
-              <span className="relative inline-block whitespace-nowrap px-2.5 py-1">
-                <span className="relative z-10">using</span>
-                <svg
-                  aria-hidden
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[2.15em] w-[155%] -translate-x-1/2 -translate-y-1/2 overflow-visible text-accent"
-                  viewBox="0 0 140 80"
-                  fill="none"
-                >
-                  <motion.path
-                    d="M14 40C12 16 40 8 70 9C104 10 126 18 125 40C124 62 100 70 70 69C38 68 16 62 14 40Z"
-                    stroke="currentColor"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.95 }}
-                    transition={{ duration: 0.85, ease: EASE, delay: 0.45 }}
-                  />
-                  <motion.path
-                    d="M18 41C17 20 42 12 71 13C100 14 121 20 120 40C119 58 98 65 71 64C42 63 19 59 18 41Z"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.5 }}
-                    transition={{ duration: 0.7, ease: EASE, delay: 0.6 }}
-                  />
-                </svg>
+              Learn Arabic to understand the Quran in{" "}
+              <span className="whitespace-nowrap">
+                <span className="relative mr-1 inline-block px-4 py-1">
+                  <span className="relative z-10">minutes</span>
+                  <svg
+                    aria-hidden
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-[1.9em] w-[124%] -translate-x-1/2 -translate-y-1/2 overflow-visible text-accent"
+                    viewBox="0 0 140 80"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <motion.path
+                      d="M14 40C12 16 40 8 70 9C104 10 126 18 125 40C124 62 100 70 70 69C38 68 16 62 14 40Z"
+                      stroke="currentColor"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.95 }}
+                      transition={{ duration: 0.85, ease: EASE, delay: 0.45 }}
+                    />
+                    <motion.path
+                      d="M18 41C17 20 42 12 71 13C100 14 121 20 120 40C119 58 98 65 71 64C42 63 19 59 18 41Z"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.5 }}
+                      transition={{ duration: 0.7, ease: EASE, delay: 0.6 }}
+                    />
+                  </svg>
+                </span>
+                ,
               </span>{" "}
-              the Quran.
+              not hours.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
               Saahibi teaches Arabic grammar and vocabulary through the Quran&apos;s own words,
