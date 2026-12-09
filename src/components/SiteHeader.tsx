@@ -25,6 +25,12 @@ export default function SiteHeader({ action }: { action?: ReactNode }) {
 
         <nav className="flex items-center gap-2.5 min-[380px]:gap-3.5 sm:gap-5 md:gap-7">
           <Link
+            href="/about"
+            className="font-display text-base font-semibold uppercase tracking-[0.08em] text-text-secondary transition-colors hover:text-primary sm:text-lg"
+          >
+            About
+          </Link>
+          <Link
             href="/blog"
             className="font-display text-base font-semibold uppercase tracking-[0.08em] text-text-secondary transition-colors hover:text-primary sm:text-lg"
           >

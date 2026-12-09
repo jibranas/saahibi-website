@@ -21,6 +21,9 @@ export default function SiteFooter() {
           <Link href="/" className="transition-colors hover:text-primary">
             Home
           </Link>
+          <Link href="/about" className="transition-colors hover:text-primary">
+            About
+          </Link>
           <Link href="/blog" className="transition-colors hover:text-primary">
             Blog
           </Link>
