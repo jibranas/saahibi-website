@@ -357,7 +357,7 @@ export default function LandingPage() {
                 </span>
                 ,
               </span>{" "}
-              not hours.
+              not months.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
               Saahibi teaches Arabic grammar and vocabulary through the Quran&apos;s own words,
