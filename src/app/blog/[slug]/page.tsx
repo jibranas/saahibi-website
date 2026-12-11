@@ -112,14 +112,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             Learn Arabic directly from the Quran
           </h2>
           <p className="mt-3 text-text-secondary">
-            Join the Saahibi waitlist to get new posts and early access to the
-            app.
+            Get early access to Saahibi and new posts straight to your inbox.
           </p>
           <Link
             href="/"
             className="mt-6 inline-block rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90"
           >
-            Join the Waitlist
+            Get Early Access
           </Link>
         </section>
       </main>

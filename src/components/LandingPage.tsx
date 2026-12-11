@@ -15,6 +15,7 @@ import QuranOnlyAnimation from "@/components/QuranOnlyAnimation";
 import RootsPatternsAnimation from "@/components/RootsPatternsAnimation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import StoreButtons from "@/components/StoreButtons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -140,11 +141,11 @@ function WaitlistForm({
 }) {
   if (isSubmitSuccess) {
     return (
-      <div className="rounded-2xl border border-border bg-primary-soft px-5 py-4">
+      <div>
         <p className="text-sm font-medium text-primary md:text-base">
-          Thank you for joining the waitlist — we&apos;ll email you when the app
-          is ready.
+          You&apos;re in. Download Saahibi now:
         </p>
+        <StoreButtons className="mt-4" />
       </div>
     );
   }
@@ -173,7 +174,7 @@ function WaitlistForm({
           disabled={isSubmitting}
           className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          {isSubmitting ? "Submitting…" : "Join the Waitlist"}
+          {isSubmitting ? "Submitting…" : "Get Early Access"}
         </button>
       </form>
 
@@ -291,7 +292,7 @@ export default function LandingPage() {
             onClick={focusEmailForm}
             className="whitespace-nowrap rounded-full bg-primary px-3 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 min-[380px]:px-4 sm:px-5 md:px-6"
           >
-            Join the Waitlist
+            <span className="hidden sm:inline">Get </span>Early Access
           </button>
         }
       />
@@ -466,8 +467,8 @@ export default function LandingPage() {
               Start with Saahibi
             </h2>
             <p className="mt-4 text-base leading-relaxed text-text-secondary md:text-lg">
-              Join the waitlist and be first to learn Arabic directly from the
-              Quran.
+              Get early access and be among the first to learn Arabic directly
+              from the Quran.
             </p>
             <div className="mt-8 text-left">
               <WaitlistForm {...formProps} idPrefix="footer" />
