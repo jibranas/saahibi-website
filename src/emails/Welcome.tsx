@@ -141,7 +141,7 @@ export default function WelcomeEmail() {
               height="28"
             />
           }
-          eyebrow="GET IT ON"
+          eyebrow="DOWNLOAD ON THE"
           label="Google Play"
         />
       </Section>

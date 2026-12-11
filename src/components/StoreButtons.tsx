@@ -43,7 +43,7 @@ export default function StoreButtons({ className = "" }: { className?: string })
             className="h-8 w-auto"
           />
         }
-        eyebrow="GET IT ON"
+        eyebrow="DOWNLOAD ON THE"
         label="Google Play"
       />
       <StoreButton
