@@ -1,4 +1,6 @@
+import type { PublishTarget } from "@/components/admin/PublishButton";
 import { formatPostDate, getAllPosts, type Post } from "@/lib/blog";
+import { canApprove } from "@/lib/capture/rules";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Capture } from "@/lib/models/capture";
 import { NewsletterSend } from "@/lib/models/newsletterSend";
@@ -18,8 +20,15 @@ type CaptureRecord = {
   publishedHash?: string;
   commitSha?: string;
   archived?: boolean;
+  busy?: string | null;
   createdAt: Date;
 };
+
+function publishTarget(capture: CaptureRecord | undefined): PublishTarget | null {
+  if (!capture?.contentHash || capture.busy) return null;
+  if (!canApprove({ ...capture, draftStatus: "drafted" })) return null;
+  return { id: capture._id.toString(), hash: capture.contentHash, republish: capture.siteStatus === "live" };
+}
 
 async function loadRecords() {
   try {
@@ -27,7 +36,7 @@ async function loadRecords() {
     const [sends, captures] = await Promise.all([
       NewsletterSend.find().lean<SendRecord[]>(),
       Capture.find({ draftStatus: "drafted" })
-        .select("draft.slug draft.title draft.date siteStatus emailStatus contentHash publishedHash commitSha archived createdAt")
+        .select("draft.slug draft.title draft.date siteStatus emailStatus contentHash publishedHash commitSha archived busy createdAt")
         .sort({ createdAt: -1 })
         .lean<CaptureRecord[]>(),
     ]);
@@ -97,6 +106,7 @@ export default async function AdminPostsPage() {
       previewUrl: id ? `/api/admin/drafts/${id}/preview` : `/api/admin/preview/${post.slug}`,
       slug: post.slug,
       canEmailHere: !botMade && !post.draft,
+      publish: publishTarget(capture),
     };
   };
 
@@ -117,6 +127,7 @@ export default async function AdminPostsPage() {
       previewUrl: `/api/admin/drafts/${id}/preview`,
       slug,
       canEmailHere: false,
+      publish: publishTarget(capture),
     };
   };
 

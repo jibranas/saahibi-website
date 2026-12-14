@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import PublishButton, { type PublishTarget } from "@/components/admin/PublishButton";
 
 export type SiteState = "draft" | "publishing" | "publish_failed" | "published" | "edited";
 export type NewsletterState = "not_sent" | "test_sent" | "sending" | "sent" | "send_failed";
@@ -20,6 +21,8 @@ export type AdminPost = {
   liveUrl: string | null;
   previewUrl: string;
   canEmailHere: boolean;
+  /** Set when a bot draft can be published or republished from here. */
+  publish: PublishTarget | null;
 };
 
 type Notice = { kind: "success" | "error"; text: string };
@@ -192,6 +195,7 @@ export default function PostsDashboard({
                   <button type="button" onClick={() => setPreviewKey(post.key)} className={buttonClass}>
                     Preview email
                   </button>
+                  {post.publish && <PublishButton target={post.publish} title={post.title} />}
                   {post.draftUrl && (
                     <a href={post.draftUrl} target="_blank" rel="noopener noreferrer" className={buttonClass}>
                       Open draft

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import PublishButton from "@/components/admin/PublishButton";
 import { mdxComponents } from "@/components/blog/MdxComponents";
+import { ADMIN_COOKIE, isValidAdminToken } from "@/lib/adminAuth";
 import { draftToPost } from "@/lib/capture/content";
-import { needsRepublish } from "@/lib/capture/rules";
+import { canApprove, needsRepublish } from "@/lib/capture/rules";
 import { db, loadCapture } from "@/lib/capture/store";
 import { formatPostDate } from "@/lib/blog";
 
@@ -46,6 +49,11 @@ export default async function DraftPage({ params, searchParams }: Props) {
   if (!capture?.draft) notFound();
 
   const post = draftToPost(capture.draft);
+  const isAdmin = await isValidAdminToken((await cookies()).get(ADMIN_COOKIE)?.value);
+  const publish =
+    isAdmin && capture.contentHash && !capture.busy && canApprove(capture)
+      ? { id, hash: capture.contentHash, republish: capture.siteStatus === "live" }
+      : null;
   const token = t ? `t=${encodeURIComponent(t)}` : "";
   const withToken = (path: string, extra = "") => {
     const query = [token, extra].filter(Boolean).join("&");
@@ -74,6 +82,12 @@ export default async function DraftPage({ params, searchParams }: Props) {
           Revision {capture.revisions.length} · {capture.contentHash}
         </span>
       </div>
+
+      {publish && (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <PublishButton target={publish} title={capture.draft.title} />
+        </div>
+      )}
 
       <nav className="mt-5 flex gap-2">
         <Link href={withToken(`/admin/drafts/${id}`)} className={tabClass(!showEmail)}>
@@ -128,7 +142,9 @@ export default async function DraftPage({ params, searchParams }: Props) {
       )}
 
       <p className="mt-12 text-center text-xs text-text-muted">
-        Read-only preview. Edit, approve and send from Telegram.
+        {isAdmin
+          ? "Edit and send the newsletter from Telegram."
+          : "Read-only preview. Edit, approve and send from Telegram."}
       </p>
     </main>
   );
