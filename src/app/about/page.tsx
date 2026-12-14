@@ -138,6 +138,42 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-16">
+          <SectionHeading>Where the lessons come from</SectionHeading>
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-text-secondary">
+            <p>The grammar and vocabulary in Saahibi draw on three sources I keep returning to:</p>
+            <ul className="list-disc space-y-3 pl-5 marker:text-primary">
+              <li>
+                <strong className="text-text-primary">Noor al-Bayan</strong> (
+                <span lang="ar" dir="rtl" className="text-[1.15em]">
+                  نور البيان
+                </span>
+                ), the extended series that includes grammar, by{" "}
+                <strong className="text-text-primary">Dr. Khalid bin Dahwi al-Dhafeeri</strong>,
+                founder of Markaz Ibn al-Qayyim.
+              </li>
+              <li>
+                <strong className="text-text-primary">Lisan ul Quran</strong> (
+                <span lang="ar" dir="rtl" className="text-[1.15em]">
+                  لسان القرآن
+                </span>
+                ), by Amir Sohail.
+              </li>
+              <li>
+                The books from <strong className="text-text-primary">Arabic 101</strong>, the
+                YouTube channel.
+              </li>
+            </ul>
+            <p>
+              I don&apos;t follow one strict definition for every term. Some books give very
+              complex definitions, written for serious students of Islamic knowledge. Saahibi is
+              for regular people, so I focus on how the rules are applied: how you see them in an
+              ayah, and what they change in the meaning. Insha&apos;Allah, that still conforms to
+              the concepts the scholars teach.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-16">
           <SectionHeading>My day job</SectionHeading>
           <p className="mt-5 text-lg leading-relaxed text-text-secondary">
             I&apos;m a <strong className="text-text-primary">Product Manager at KPI Solutions</strong>,
