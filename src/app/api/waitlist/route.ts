@@ -18,8 +18,8 @@ export async function POST(req: Request) {
     const existingEmail = await Waitlist.findOne({ email });
     if (existingEmail) {
       return NextResponse.json(
-        { error: "Email already registered" },
-        { status: 400 }
+        { message: "Already on the waitlist", alreadyRegistered: true },
+        { status: 200 }
       );
     }
 

@@ -126,6 +126,7 @@ function WaitlistForm({
   isSubmitting,
   error,
   isSubmitSuccess,
+  alreadyRegistered,
   onSubmit,
   inputRef,
   idPrefix,
@@ -135,6 +136,7 @@ function WaitlistForm({
   isSubmitting: boolean;
   error: string | null;
   isSubmitSuccess: boolean;
+  alreadyRegistered: boolean;
   onSubmit: (e: FormEvent) => void;
   inputRef?: Ref<HTMLInputElement>;
   idPrefix: string;
@@ -143,7 +145,9 @@ function WaitlistForm({
     return (
       <div>
         <p className="text-sm font-medium text-primary md:text-base">
-          You&apos;re in. Download Saahibi now:
+          {alreadyRegistered
+            ? "You're already in the Saahibi network. Download Saahibi now:"
+            : "You're in. Download Saahibi now:"}
         </p>
         <StoreButtons className="mt-4" />
       </div>
@@ -226,6 +230,7 @@ export default function LandingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitSuccess, setIsSubmitSuccess] = useState(false);
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
 
   const focusEmailForm = () => {
@@ -259,7 +264,11 @@ export default function LandingPage() {
         return;
       }
 
-      posthog.capture("waitlist_submission_completed");
+      const isExisting = Boolean(data.alreadyRegistered);
+      posthog.capture(
+        isExisting ? "waitlist_already_registered" : "waitlist_submission_completed"
+      );
+      setAlreadyRegistered(isExisting);
       setIsSubmitSuccess(true);
       setEmail("");
     } catch {
@@ -275,6 +284,7 @@ export default function LandingPage() {
     isSubmitting,
     error,
     isSubmitSuccess,
+    alreadyRegistered,
     onSubmit: handleSignup,
   };
 
