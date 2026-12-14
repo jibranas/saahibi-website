@@ -45,14 +45,14 @@ function isVisible(post: Post) {
   return process.env.NODE_ENV !== "production" || !post.draft;
 }
 
-export function getAllPosts(): Post[] {
+export function getAllPosts({ includeDrafts = false } = {}): Post[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   return fs
     .readdirSync(BLOG_DIR)
     .filter((file) => /\.mdx?$/.test(file))
     .map(parsePostFile)
-    .filter(isVisible)
+    .filter((post) => includeDrafts || isVisible(post))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

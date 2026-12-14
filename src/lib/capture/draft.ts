@@ -37,7 +37,7 @@ FIELDS
 - slug: lowercase words joined by hyphens, from the title, at most 60 characters.
 - title: sentence case, short and specific, no clickbait.
 - description: one sentence, at most 160 characters, saying what the reader will learn.
-- coverScene: one everyday visual metaphor for a hand-drawn ink cartoon. Any people are faceless, men bearded with a cap, women in hijab and abaya, never men and women together. Name one or two key objects to be coloured warm amber and vivid magenta. No text, writing, religious symbols, mosques, prophets, angels or scenes of the unseen.
+- coverScene: one everyday visual metaphor for a hand-drawn ink cartoon. Any people are faceless, men bearded, in modest clothing that suits the scene (casual or traditional, head covering optional), women in hijab and abaya, never men and women together. Name one or two key objects to be coloured warm amber and vivid magenta. No text, writing, religious symbols, mosques, prophets, angels or scenes of the unseen.
 - newsletterSubject: the email subject line, usually the title or a close variant.
 - newsletterPreview: the inbox preview line, at most 120 characters, complementing the subject.
 - note: one short sentence to the author. For an edit, say what you changed, or why you couldn't make the change. For a first draft, say what angle you took.`;

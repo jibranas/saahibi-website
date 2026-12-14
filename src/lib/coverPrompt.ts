@@ -9,7 +9,7 @@ export const COVER_STYLE = `A single-panel editorial ink cartoon, in the style o
 export const ISLAMIC_RULES = `ISLAMIC GUIDELINES (strict, these override everything else):
 People:
 - No human faces. Keep people simple and faceless: no eyes, nose, mouth or expression. This includes children.
-- Adult men have a full, clearly visible beard and wear a cap, turban or keffiyeh.
+- Adult men have a full, clearly visible beard. Vary their clothing to suit the scene: often everyday casual wear such as a loose shirt or sweater with trousers, sometimes a thobe. A cap, kufi or turban is optional, and many scenes show none.
 - Women and older girls wear a hijab that fully covers the hair and neck, and a loose, ankle-length, non-form-fitting abaya or jilbab with long sleeves. No makeup, no jewellery, no visible hair.
 - Everyone wears loose, modest clothing covering arms and legs. No tight or revealing clothing, no suggestive poses.
 - Show only men or only women in an image, never a man and a woman together, unless they are clearly a family with a child.

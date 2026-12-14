@@ -30,7 +30,7 @@ function LoginForm() {
     }
 
     const next = searchParams.get("next");
-    router.replace(next?.startsWith("/admin") ? next : "/admin/newsletter");
+    router.replace(next?.startsWith("/admin") ? next : "/admin/posts");
     router.refresh();
   };
 
