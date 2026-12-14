@@ -50,6 +50,7 @@ export async function generateMetadata({
       description: post.description,
       images: [image],
     },
+    other: { "saahibi:revision": post.revision },
   };
 }
 

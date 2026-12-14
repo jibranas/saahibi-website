@@ -38,6 +38,26 @@ function Ayah({
   );
 }
 
+const HIGHLIGHT_CLASSES = {
+  red: "text-root-letters",
+  amber: "text-primary",
+  magenta: "text-accent",
+} as const;
+
+function Highlight({
+  children,
+  color = "red",
+}: {
+  children: ReactNode;
+  color?: keyof typeof HIGHLIGHT_CLASSES;
+}) {
+  return (
+    <strong className={`font-bold ${HIGHLIGHT_CLASSES[color] ?? HIGHLIGHT_CLASSES.red}`}>
+      {children}
+    </strong>
+  );
+}
+
 function Callout({ children }: { children: ReactNode }) {
   return (
     <div className="not-prose my-8 rounded-2xl border border-primary bg-primary-soft px-6 py-4 text-text-primary">
@@ -94,6 +114,7 @@ export const mdxComponents = {
   Arabic,
   Ayah,
   Callout,
+  Highlight,
   Screenshot,
   AppLinks,
   WordOrder,

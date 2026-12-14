@@ -12,6 +12,8 @@ const NewsletterSendSchema = new mongoose.Schema({
     default: "sending",
   },
   broadcastId: String,
+  // Set when the send came from the capture bot.
+  captureId: String,
   sentAt: {
     type: Date,
     default: Date.now,

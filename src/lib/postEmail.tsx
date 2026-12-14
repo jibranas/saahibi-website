@@ -13,7 +13,24 @@ const arabic: CSSProperties = {
   fontSize: "1.25em",
 };
 
+const highlightColors = {
+  red: theme.rootLetters,
+  amber: theme.primary,
+  magenta: theme.accent,
+} as const;
+
 const emailComponents = {
+  Highlight: ({
+    children,
+    color = "red",
+  }: {
+    children: ReactNode;
+    color?: keyof typeof highlightColors;
+  }) => (
+    <strong style={{ fontWeight: 700, color: highlightColors[color] ?? highlightColors.red }}>
+      {children}
+    </strong>
+  ),
   p: (props: ComponentPropsWithoutRef<"p">) => <p style={bodyText} {...props} />,
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2 style={{ ...displayHeading, fontSize: "26px", margin: "28px 0 12px" }} {...props} />
@@ -247,7 +264,16 @@ export function postEmailSubject(post: Post) {
   return post.title.trim();
 }
 
-export async function buildPostEmail(post: Post) {
+type PostEmailSource = Pick<
+  Post,
+  "slug" | "title" | "description" | "date" | "cover" | "content" | "format"
+>;
+
+/** `coverUrl` overrides the cover, e.g. for previewing a draft whose cover isn't deployed yet. */
+export async function buildPostEmail(
+  post: PostEmailSource,
+  { coverUrl, preview }: { coverUrl?: string; preview?: string } = {}
+) {
   const { default: Content } = await evaluate(post.content, {
     ...runtime,
     format: post.format,
@@ -257,10 +283,10 @@ export async function buildPostEmail(post: Post) {
   return (
     <PostEmail
       title={post.title}
-      description={post.description}
+      description={preview ?? post.description}
       date={formatPostDate(post.date)}
       url={absoluteUrl(`/blog/${post.slug}`)}
-      coverUrl={post.cover ? absoluteUrl(post.cover) : undefined}
+      coverUrl={coverUrl ?? (post.cover ? absoluteUrl(post.cover) : undefined)}
     >
       <Content components={emailComponents} />
     </PostEmail>

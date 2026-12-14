@@ -121,6 +121,63 @@ export async function createAndSendBroadcast({
   return { ok: true, data: { id: data.id } };
 }
 
+/** Creates the broadcast without sending it, so its id can be stored first. */
+export async function createBroadcast({
+  name,
+  subject,
+  previewText,
+  react,
+}: {
+  name: string;
+  subject: string;
+  previewText?: string;
+  react: ReactElement;
+}): Promise<Result<{ id: string }>> {
+  const resend = getClient();
+  const { from, segmentId, replyTo } = getConfig();
+  if (!resend || !from || !segmentId) {
+    return { ok: false, error: "Resend is not configured" };
+  }
+
+  const { data, error } = await resend.broadcasts.create({
+    name,
+    subject,
+    previewText,
+    from,
+    replyTo,
+    segmentId,
+    react,
+  });
+  if (error || !data) {
+    return { ok: false, error: error?.message ?? "Broadcast create failed" };
+  }
+  return { ok: true, data: { id: data.id } };
+}
+
+export async function sendBroadcast(id: string): Promise<Result<{ id: string }>> {
+  const resend = getClient();
+  if (!resend) return { ok: false, error: "Resend is not configured" };
+
+  const { data, error } = await resend.broadcasts.send(id);
+  if (error || !data) {
+    return { ok: false, error: error?.message ?? "Broadcast send failed" };
+  }
+  return { ok: true, data: { id: data.id } };
+}
+
+export async function getBroadcastStatus(
+  id: string
+): Promise<Result<"draft" | "queued" | "sent">> {
+  const resend = getClient();
+  if (!resend) return { ok: false, error: "Resend is not configured" };
+
+  const { data, error } = await resend.broadcasts.get(id);
+  if (error || !data) {
+    return { ok: false, error: error?.message ?? "Broadcast lookup failed" };
+  }
+  return { ok: true, data: data.status };
+}
+
 export async function countSubscribers(): Promise<Result<number>> {
   const resend = getClient();
   const { segmentId } = getConfig();

@@ -10,9 +10,12 @@
     "lint": "next lint",
     "email:dev": "email dev --dir src/emails --port 4009",
     "import:beehiiv": "tsx --env-file=.env scripts/import-beehiiv-posts.ts",
-    "import:subscribers": "tsx --env-file=.env scripts/import-subscribers.ts"
+    "import:subscribers": "tsx --env-file=.env scripts/import-subscribers.ts",
+    "telegram:webhook": "tsx --env-file=.env scripts/set-telegram-webhook.ts",
+    "telegram:poll": "tsx --env-file=.env scripts/telegram-poll.ts"
   },
   "dependencies": {
+    "@google/genai": "^2.32.0",
     "@mdx-js/mdx": "^3.1.1",
     "@react-email/components": "^1.0.12",
     "gray-matter": "^4.0.3",

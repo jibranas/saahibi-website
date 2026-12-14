@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 import { forArabicDisplay } from "@/lib/arabicDisplay";
+import { revisionOf } from "@/lib/revision";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -16,7 +17,7 @@ export type PostMeta = {
   readingTime: string;
 };
 
-export type Post = PostMeta & { content: string; format: "md" | "mdx" };
+export type Post = PostMeta & { content: string; format: "md" | "mdx"; revision: string };
 
 function parsePostFile(fileName: string): Post {
   const slug = fileName.replace(/\.mdx?$/, "");
@@ -36,6 +37,7 @@ function parsePostFile(fileName: string): Post {
     readingTime: stats.text,
     content,
     format,
+    revision: revisionOf(raw),
   };
 }
 
